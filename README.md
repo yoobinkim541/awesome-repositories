@@ -8,7 +8,7 @@
 
 | 프로젝트 | 활용 | 상태 |
 |---|---|---|
-| [OpenCode](https://github.com/anomalyco/opencode) | 여러 모델을 활용하는 오픈소스 코딩 에이전트 | 추천 |
+| [OpenCode](https://github.com/anomalyco/opencode) | 여러 모델을 활용하는 코딩 에이전트; 2.x는 2.2.6 이상 보안 수정 버전 확인 | 추천 |
 | [Gemini DemoLab](https://github.com/google-gemini/demolab) | 리서치, 시각화, 프론트엔드, 패럴랙스 스킬 | 추천 |
 | [Agent Memory](https://github.com/tigerless-labs/agent-memory) | Markdown 기반 에이전트 기억·검색 실험 | 실험 |
 | [Mem0](https://github.com/mem0ai/mem0) | 애플리케이션용 에이전트 메모리 대안 | 참고 |
@@ -26,10 +26,13 @@
 |---|---|---|
 | [Reverse API Engineer](https://github.com/kalil0321/reverse-api-engineer) | 허용된 공개 요청으로 타입이 지정된 API 클라이언트 생성 | 추천 |
 | [Playwright](https://github.com/microsoft/playwright) | 브라우저 자동화·E2E 테스트 | 추천 |
-| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 네트워크·콘솔·성능 진단 | 추천 |
+| [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 네트워크·콘솔·성능 진단; 1.7.0 이상 보안 수정 버전 확인 | 추천 |
 | [Obscura](https://github.com/h4ckf0r0day/obscura) | Rust 기반 경량 브라우저 실험 | 실험 |
 | [Appium](https://github.com/appium/appium) | 모바일 앱 자동화 테스트 | 추천 |
 | [Mobile Dive](https://github.com/PallavAg/mobile-dive) | 음성 기반 모바일 조작 실험 | 실험 |
+| [Maestro](https://github.com/mobile-dev-inc/maestro) | 접근성 기반 YAML 모바일 E2E 테스트; 물리 iOS 미지원 | 추천 |
+| [Mobile MCP](https://github.com/mobile-next/mobile-mcp) | Android·iOS 접근성 스냅샷과 조작; 별도 권한·격리 테스트 | 실험 |
+| [agent-device](https://github.com/callstack/agent-device) | CLI/MCP/Node API, 스냅샷·세션 점유·재현 로그; 로컬 테스트 우선 | 실험 |
 | [FxTwitter Skill](https://github.com/mokouliszt/fxtwitter-skill) | FxEmbed public API 기반 공개 X 게시물 읽기; 검색 제한, 읽기 경로만 사용 | 추천 |
 
 ## UI/UX · 디자인 · 모션
@@ -89,6 +92,13 @@
 
 - [2026-12-28 X 웹 디자인·3D 도구 24개 비교](docs/reviews/2026-12-28-x-design-3d.md) — 공식 레포 대조, 중복 정리, GPU·라이선스 제약과 우선 적용 후보.
 
+## 2026-12-31 정기 검토
+
+- **모바일 테스트:** [Maestro](https://github.com/mobile-dev-inc/maestro) (Apache-2.0)는 읽기 쉬운 YAML 테스트와 내장 MCP를 제공하고 Java 17+가 필요합니다. 물리 Android와 iOS 시뮬레이터에 적합하며 Appium을 대체한다고 단정하지 않습니다. [Mobile MCP 1.0.25](https://github.com/mobile-next/mobile-mcp/releases/tag/1.0.25) (Apache-2.0)는 12월 30일 Android UI 요소 조회 및 Windows 데몬 재시작 관련 수정이 포함되어 있습니다. [agent-device](https://github.com/callstack/agent-device) (MIT)는 로컬 세션·기기 점유 관리 및 증거 수집이 강점입니다. 클라우드 기기 대여는 별도 비용이 발생할 수 있습니다. 세 도구 모두 설치·실기 성능 검증 전이며 기존 게이트웨이나 다중 에이전트 접근 제어의 대체재로 확정하지 않습니다.
+- **보안:** [OpenCode GHSA-6rrh-crf8-pfvx](https://github.com/anomalyco/opencode/security/advisories/GHSA-6rrh-crf8-pfvx)는 2.0.0 이상 2.2.6 미만의 원격 코드 실행 위험을 명시합니다. [Chrome DevTools MCP GHSA-f843-mx7w-9v6r](https://github.com/ChromeDevTools/chrome-devtools-mcp/security/advisories/GHSA-f843-mx7w-9v6r)는 1.7.0에서 파일 경로 관련 취약점을 수정했습니다. 설치 전 각 계열의 최신 패치와 보안 공지를 확인하고 격리 프로필·최소 권한을 유지합니다. 패치 여부를 설치 현황 없이 단정하지 않습니다.
+- **사용량 관제:** [ccusage v20.1.7](https://github.com/ccusage/ccusage/releases/tag/v20.1.7) 및 v20.1.6의 비용 추정·로컬 로그 처리 개선을 확인했습니다. 기존 추천 유지. 공급자 청구 금액이나 실제 성능과 동일하다고 보지 않습니다.
+- **검증 기준:** 동일한 합성 앱 화면에서 UI 획득, 탐색, 탭, 표시 확인 및 끊김 복구의 p50/p95·성공률·충돌 차단을 비교할 때만 운영 교체를 검토합니다. 이번 검토는 공개 문서와 릴리스/보안 공지 기반이고 실행 벤치마크·설치·운영 변경은 없습니다.
+
 ## 관리 기준
 
 - 공식 문서와 실제 저장소를 우선 확인하고, 더 적합한 대안은 근거와 함께 반영합니다.
@@ -96,4 +106,4 @@
 - 신규 스킬과 실행 코드는 라이선스·권한·네트워크·비밀정보 처리 방식을 검토하고, 버전을 고정해 격리된 환경에서 검증합니다.
 - 기존 운영 도구는 호환성과 품질·비용의 개선이 확인된 경우에만 교체를 검토합니다. 목록 갱신은 실제 설치나 운영 변경을 뜻하지 않습니다.
 
-마지막 문서 검토: 2026-12-29.
+마지막 문서 검토: 2026-12-31.
